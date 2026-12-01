@@ -10,7 +10,11 @@ function Layout() {
       <header className="border-b border-line bg-surface text-fg">
         <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
           <span className="mr-auto text-lg font-semibold">frontend-lab</span>
-          <NavLink to="/users" className="text-muted hover:text-fg">
+          <NavLink
+            to="/users"
+            onMouseEnter={() => import("../pages/Users.jsx")}
+            className="text-muted hover:text-fg"
+          >
             Users
           </NavLink>
           <NavLink to="/" className="text-muted hover:text-fg">
