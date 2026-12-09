@@ -29,7 +29,18 @@ export default function Users() {
     );
   };
 
-  if (isPending) return <p role="status">Loading users…</p>;
+  if (isPending) {
+    return (
+      <div role="status" aria-label="Loading users" className="min-h-96">
+        <h1 className="mb-6 text-3xl font-bold">Our Users</h1>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((item) => (
+            <div key={item} className="h-24 animate-pulse rounded-card border border-line bg-surface" />
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (isError) {
     return (
       <p role="alert">
@@ -60,7 +71,7 @@ export default function Users() {
         </label>
         <div className="flex items-end">
           <Button type="submit" disabled={createUser.isPending}>
-            {createUser.isPending ? "Adding…" : "Add user"}
+            {createUser.isPending ? "Adding..." : "Add user"}
           </Button>
         </div>
         {createUser.isError && (
@@ -84,7 +95,7 @@ export default function Users() {
         <Button type="button" variant={view === "list" ? "primary" : "ghost"} onClick={() => setView("list")}>
           List
         </Button>
-        {isFetching && <small role="status">Refreshing…</small>}
+        {isFetching && <small role="status">Refreshing...</small>}
       </div>
 
       <ul className={view === "grid" ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-3"}>

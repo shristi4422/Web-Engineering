@@ -8,16 +8,18 @@
     "build": "vite build",
     "build:budget": "vite build && node scripts/check-chunk-budget.js",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve": "npm run build && node serve.js",
+    "lighthouse": "npx --yes lighthouse http://127.0.0.1:4000 --output=json --output=html --output-path=./lighthouse/after --only-categories=performance --chrome-flags=\"--headless=new --no-sandbox\""
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.108.4",
-    "@tanstack/react-query-devtools": "^5.108.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.6",
     "tailwindcss": "^4.3.5",
+    "web-vitals": "^6.2.3",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

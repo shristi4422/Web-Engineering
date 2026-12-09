@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { onLCP, onINP, onCLS } from "web-vitals";
 import App from "./App";
 import { ThemeProvider } from "./context/ThemeContext";
 import "./index.css";
@@ -24,7 +24,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <App />
         </BrowserRouter>
       </ThemeProvider>
-      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   </React.StrictMode>
 );
+
+onLCP((metric) => console.log("LCP", metric.value));
+onINP((metric) => console.log("INP", metric.value));
+onCLS((metric) => console.log("CLS", metric.value));
