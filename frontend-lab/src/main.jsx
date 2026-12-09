@@ -1,18 +1,33 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App.jsx';
-import { ThemeProvider } from './context/ThemeContext.jsx';
-import { AuthProvider } from './context/AuthContext.jsx';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { onLCP, onINP, onCLS } from "web-vitals";
+import App from "./App";
+import { ThemeProvider } from "./context/ThemeContext";
+import "./index.css";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: 1,
+    },
+  },
+});
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <AuthProvider>
+        <BrowserRouter>
           <App />
-        </AuthProvider>
+        </BrowserRouter>
       </ThemeProvider>
-    </BrowserRouter>
-  </StrictMode>,
+    </QueryClientProvider>
+  </React.StrictMode>
 );
+
+onLCP((metric) => console.log("LCP", metric.value));
+onINP((metric) => console.log("INP", metric.value));
+onCLS((metric) => console.log("CLS", metric.value));
